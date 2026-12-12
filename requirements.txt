@@ -1,0 +1,8 @@
+streamlit>=1.35
+pandas>=2.0
+requests
+feedparser
+beautifulsoup4
+python-dotenv
+google-genai
+pydantic>=2
