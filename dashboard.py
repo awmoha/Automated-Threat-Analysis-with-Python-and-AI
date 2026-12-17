@@ -295,6 +295,9 @@ df["analysis_status"] = (
 # ==========================================
 # FILTRERING
 # ==========================================
+# ==========================================
+# FILTRERING
+# ==========================================
 
 with st.sidebar.form("filters"):
 
@@ -302,8 +305,7 @@ with st.sidebar.form("filters"):
 
     source = st.selectbox(
         "Källa",
-        ["Alla källor"] +
-        storage.get_unique_sources()
+        ["Alla källor"] + storage.get_unique_sources()
     )
 
     keyword = st.text_input(
@@ -324,14 +326,23 @@ with st.sidebar.form("filters"):
         ]
     )
 
+    # Datumfilter
+    today = date.today()
+
     start = st.date_input(
         "Från datum",
-        date(2016, 1, 1)
+        value=date(2016, 1, 1),
+        min_value=date(2016, 1, 1),
+        max_value=today,
+        format="YYYY/MM/DD"
     )
 
     end = st.date_input(
         "Till datum",
-        date.today()
+        value=today,
+        min_value=date(2016, 1, 1),
+        max_value=today,
+        format="YYYY/MM/DD"
     )
 
     unknown = st.checkbox(
@@ -352,16 +363,13 @@ with st.sidebar.form("filters"):
     )
 
 
+# Kontrollera datumintervallet
 if start > end:
-    st.error(
-        "Från datum måste vara före till datum."
-    )
+    st.error("Från datum kan inte vara senare än till datum.")
     st.stop()
 
 
 filtered = df.copy()
-
-
 # Filtrera på källa
 
 if source != "Alla källor":
