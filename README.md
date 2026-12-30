@@ -65,7 +65,38 @@ Hämta hotdata:
   -Analysera med AI: Välj hur många artiklar du vill analysera med reglaget och klicka på "Kör AI-analys på filtrerade poster". Resultaten sparas direkt i  databasen och uppdaterar riskpoäng samt rekommendationer.
   -Granska loggar: Byt vy i sidofältet till "IT-Forensik & Loggar" för att inspektera körningsloggar och felsöka eventuella avvikelser.
 
-🔒 **Säkerhet & Sekretess**
-API-nycklar lagras uteslutande i .env och laddas via python-dotenv.
-.gitignore är konfigurerad för att förhindra att .env, lokala SQLite-databaser (*.db, *.sqlite) och systemloggar (*.log, logs/) laddas upp till versionshanteringen.
+🔒 Säkerhet och sekretess
 
+Projektet använder API-nycklar och externa informationskällor. Därför är säker hantering av konfiguration och data en viktig del av implementationen.
+
+Följande säkerhetsåtgärder används eller bör upprätthållas:
+
+API-nycklar lagras i en lokal .env-fil och läses in med python-dotenv.
+
+.env ska exkluderas från versionshanteringen genom .gitignore.
+
+Lokala SQLite-databaser (*.db, *.sqlite) ska inte publiceras om de innehåller lokala data.
+
+Systemloggar och andra lokala körningsfiler ska exkluderas vid behov.
+
+API-nycklar och andra autentiseringsuppgifter ska aldrig hårdkodas eller publiceras i källkoden.
+
+AI-genererade bedömningar ska granskas och verifieras mot tillförlitliga informationskällor.
+
+🔭 Framtida utveckling
+
+Möjliga vidareutvecklingsområden för projektet:
+
+Integration av ytterligare Threat Intelligence-källor.
+
+Förbättrad korrelation mellan sårbarheter, hotaktörer och säkerhetsincidenter.
+
+Utökad automatiserad testning av systemets komponenter.
+
+Förbättrad visualisering och rapportgenerering.
+
+Utvärdering av AI-modellens träffsäkerhet och konsekvens vid riskklassificering.
+
+Utökad analys av CVE- och CVSS-information.
+
+Förbättrad historisk analys och identifiering av återkommande hotmönster.
